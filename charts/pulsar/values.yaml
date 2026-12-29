@@ -178,7 +178,9 @@ images:
     # uses defaultPulsarImageRepository when unspecified
     repository:
     # uses defaultPulsarImageTag when unspecified
-    tag:
+    # 4.0.15 is the first 4.0.x release whose metadata client keeps the bookie list after a failed ZooKeeper
+    # reconnection (apache/pulsar#26861). pulsar_metadata.bookkeeper.usePulsarMetadataClientDriver needs it.
+    tag: "4.0.15"
     # uses defaultPullPolicy when unspecified
     pullPolicy:
   toolset:
@@ -1025,7 +1027,8 @@ pulsar_metadata:
     ## This is setting applies to Pulsar Broker's BookKeeper client.
     ## When set to true, Pulsar Broker's BookKeeper client will use the PIP-45 metadata driver (PulsarMetadataBookieDriver).
     ## When set to false, Pulsar Broker's BookKeeper client will use BookKeeper's default ZooKeeper connection implementation.
-    usePulsarMetadataClientDriver: false
+    ## Keep it true only with broker image 4.0.15 or later: older 4.0.x brokers can also lose the bookie list with it.
+    usePulsarMetadataClientDriver: true
 
     ## Controls whether to use the PIP-45 metadata driver (PulsarMetadataBookieDriver) for BookKeeper components
     ## when using ZooKeeper as a metadata store.
